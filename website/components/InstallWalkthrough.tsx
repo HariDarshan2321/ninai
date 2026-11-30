@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { recordSetupStep, recordWalkthroughStart } from "./InstallAnalytics";
+
 type Chapter = { id: string; title: string; start: number; end: number; instruction: string; success: string };
 const progressKey = "ninai-install-walkthrough-completed-v1";
 
@@ -14,6 +16,7 @@ export default function InstallWalkthrough() {
   const lastPause = useRef<string | null>(null);
   const pendingSeek = useRef<number | null>(null);
   const previousTime = useRef(0);
+  const walkthroughStarted = useRef(false);
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [completed, setCompleted] = useState<string[]>([]);
   const [current, setCurrent] = useState(0);
@@ -97,6 +100,7 @@ export default function InstallWalkthrough() {
   function markComplete(id: string) {
     const next = completed.includes(id) ? completed.filter((value) => value !== id) : [...completed, id];
     setCompleted(next);
+    if (next.includes(id)) recordSetupStep(current + 1);
     try { localStorage.setItem(progressKey, JSON.stringify(next)); } catch { /* Keep progress for this visit. */ }
   }
 
@@ -117,6 +121,12 @@ export default function InstallWalkthrough() {
             preload="metadata"
             poster="/assets/ninai-install-poster.jpg"
             onTimeUpdate={updateTime}
+            onPlay={() => {
+              if (!walkthroughStarted.current) {
+                walkthroughStarted.current = true;
+                recordWalkthroughStart();
+              }
+            }}
             onLoadedMetadata={() => {
               setVideoFailed(false);
               if (video.current && pendingSeek.current !== null) {
