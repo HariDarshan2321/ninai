@@ -168,7 +168,7 @@ test("install walkthrough points to the text guide when the video fails", async 
   } finally {
     releaseScripts();
   }
-  await expect(page.getByRole("status")).toContainText("The video could not load. Use the text guide below");
+  await expect(page.getByRole("region", { name: "Follow a real setup walkthrough." }).getByRole("status")).toContainText("The video could not load. Use the text guide below");
   const guide = page.locator("details").filter({ hasText: "Read the step-by-step text guide" });
   await guide.locator("summary").click();
   await expect(guide.getByRole("heading").first()).toBeVisible();
@@ -180,7 +180,7 @@ test("install walkthrough chapters, checklist, and text guide work", async ({ pa
   const secondStep = chapters.locator("ol").getByRole("button").nth(1);
   await secondStep.click();
   await expect(secondStep).toHaveAttribute("aria-current", "step");
-  await expect(page.getByRole("status")).toContainText("Step 2 selected");
+  await expect(page.getByRole("region", { name: "Follow a real setup walkthrough." }).getByRole("status")).toContainText("Step 2 selected");
   const pause = page.getByRole("checkbox", { name: "Pause after each step so I can try it" });
   await pause.check();
   await expect(pause).toBeChecked();
