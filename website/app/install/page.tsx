@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import InstallAnalytics, { SetupAccountLink } from "../../components/InstallAnalytics";
 import InstallWalkthrough from "../../components/InstallWalkthrough";
 import EmailContact from "../../components/email-contact";
 import { pageMetadata } from "../site-metadata";
@@ -22,13 +23,15 @@ export default function InstallPage() {
           <div className="page-hero__aside">
             <p>Sign in to get the Mac installer. It connects Claude Code and Codex when it finds them on your Mac. You choose each assistant’s project permissions afterward.</p>
             <div className="hero-actions">
-              <a className="button button--acid" href={signupUrl}>Create account for Mac setup <span aria-hidden="true">↗</span></a>
-              <a className="button button--ink" href={signinUrl}>Sign in for Mac setup</a>
+              <SetupAccountLink mode="signup" className="button button--acid" href={signupUrl}>Create account for Mac setup <span aria-hidden="true">↗</span></SetupAccountLink>
+              <SetupAccountLink mode="signin" className="button button--ink" href={signinUrl}>Sign in for Mac setup</SetupAccountLink>
             </div>
             <p className="install-note">The official installer builds Ninai from source. It requires Python 3.11 or newer and Apple Command Line Tools. A signed, notarized package is pending. Signing in neither uploads nor syncs your local vault.</p>
           </div>
         </div>
       </section>
+
+      <InstallAnalytics />
 
       <section className="platform-choice shell" aria-labelledby="platform-title">
         <div className="platform-choice__intro"><h2 id="platform-title">Supported platforms</h2><p>See <Link href="/compatibility/">assistant compatibility</Link> for tested and preview integrations.</p></div>
